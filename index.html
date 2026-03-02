@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tj">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Донишгоҳи давлатии Хоруғ ба номи Моёншо Назаршоев</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+    </div>
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-overlay-content">
+            <button class="search-close" id="search-close">
+                <i data-lucide="x"></i>
+            </button>
+            <input type="text" id="search-input" placeholder="Ҷустуҷӯ / Поиск / Search..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="images/cropped-cropped-KSU-logo-final.svg" alt="KhOGU Logo" id="logo-img">
+                <div class="logo-text">
+                    <span data-i18n="university_name">Донишгоҳи давлатии Хоруғ</span>
+                    <small data-i18n="university_sub">ба номи М. Назаршоев</small>
+                </div>
+            </a>
+
+            <nav class="nav" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#about" data-i18n="nav_about">Дар бораи мо</a></li>
+                    <li><a href="#faculties" data-i18n="nav_faculties">Факултетҳо</a></li>
+                    <li><a href="#students" data-i18n="nav_students">Донишҷӯён</a></li>
+                    <li><a href="#applicants" data-i18n="nav_applicants">Довталабон</a></li>
+                    <li><a href="#news" data-i18n="nav_news">Хабарҳо</a></li>
+                    <li><a href="#contacts" data-i18n="nav_contacts">Тамос</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close">
+                    <i data-lucide="x"></i>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="tj">TJ</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="search-btn" id="search-btn">
+                    <i data-lucide="search"></i>
+                </button>
+                <div class="burger" id="nav-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-video-wrapper">
+                <!-- Fallback image if video fails or not provided -->
+                <img src="images/photouniver.jpg" alt="University Campus" class="hero-bg-img">
+            </div>
+
+            <div class="container hero-content">
+                <h1 data-i18n="hero_title">Донишгоҳи давлатии Хоруғ ба номи М. Назаршоев</h1>
+                <p data-i18n="hero_subtitle">Дарвозаи илм ва фарҳанг ба сӯи оянда</p>
+
+                <div class="hero-buttons">
+                    <a href="#applicants" class="btn btn-primary" data-i18n="btn_apply">Хочу поступить</a>
+                    <a href="#faculties" class="btn btn-outline" data-i18n="btn_programs">Программы обучения</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Utility Bar (Weather & Currency) -->
+        <div class="utility-bar">
+            <div class="container utility-container">
+                <div class="weather-widget" id="weather-widget">
+                    <i data-lucide="cloud-sun" class="weather-icon"></i>
+                    <span class="weather-temp">-5°C</span>
+                    <span class="weather-desc">Хоруғ</span>
+                </div>
+                <div class="currency-widget" id="currency-widget">
+                    <div class="currency-item">
+                        <span class="currency-code">USD</span>
+                        <span class="currency-val">10.95</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-code">EUR</span>
+                        <span class="currency-val">11.80</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-code">RUB</span>
+                        <span class="currency-val">0.145</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <section class="section stats" id="stats">
+            <div class="container">
+                <h2 class="section-title" data-i18n="stats_title">Донишгоҳ дар рақамҳо</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="3000">0</div>
+                        <div class="stat-label" data-i18n="stat_students">Студентов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="20">0</div>
+                        <div class="stat-label" data-i18n="stat_majors">Направлений</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="300">0</div>
+                        <div class="stat-label" data-i18n="stat_teachers">Преподавателей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label" data-i18n="stat_partners">Партнеров</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="container about-container">
+                <div class="about-text">
+                    <h2 class="section-title left" data-i18n="about_title">Дар бораи мо</h2>
+                    <p data-i18n="about_desc">
+                        Донишгоҳи давлатии Хоруғ маркази асосии илмӣ ва таълимӣ дар Вилояти Мухтори Кӯҳистони Бадахшон
+                        мебошад. Мо таърихи бой ва анъанаҳои қавии таълимӣ дорем.
+                    </p>
+                    <a href="#" class="btn btn-secondary" data-i18n="btn_more">Подробнее</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" alt="About University">
+                </div>
+            </div>
+        </section>
+
+        <!-- Faculties Section -->
+        <section class="section faculties" id="faculties">
+            <div class="container">
+                <h2 class="section-title" data-i18n="faculties_title">Факултетҳо ва ихтисосҳо</h2>
+                <div class="faculties-grid">
+                    <!-- Faculty Cards will be populated here -->
+                    <div class="faculty-card">
+                        <div class="faculty-img" style="background-image: url('https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=80')"></div>
+                        <div class="faculty-content">
+                            <h3 data-i18n="faculty_math">Математика</h3>
+                            <p data-i18n="faculty_math_desc">Фундаментальные исследования и прикладная математика.</p>
+                            <a href="#" class="btn-link" data-i18n="btn_details">Подробнее</a>
+                        </div>
+                    </div>
+                    <!-- More cards... -->
+                    <div class="faculty-card">
+                        <div class="faculty-img" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1000&q=80')"></div>
+                        <div class="faculty-content">
+                            <h3 data-i18n="faculty_history">Таърих ва ҳуқуқ</h3>
+                            <p data-i18n="faculty_history_desc">Изучение истории народа и правовых основ.</p>
+                            <a href="#" class="btn-link" data-i18n="btn_details">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="faculty-card">
+                        <div class="faculty-img" style="background-image: url('https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=1000&q=80')"></div>
+                        <div class="faculty-content">
+                            <h3 data-i18n="faculty_bio">Биология</h3>
+                            <p data-i18n="faculty_bio_desc">Исследование уникальной природы Памира.</p>
+                            <a href="#" class="btn-link" data-i18n="btn_details">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="faculty-card">
+                        <div class="faculty-img" style="background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80')"></div>
+                        <div class="faculty-content">
+                            <h3 data-i18n="faculty_lang">Забонҳои хориҷӣ</h3>
+                            <p data-i18n="faculty_lang_desc">Подготовка специалистов по мировым языкам.</p>
+                            <a href="#" class="btn-link" data-i18n="btn_details">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="center-btn">
+                    <a href="#faculties" class="btn btn-outline" data-i18n="btn_all_faculties">Все факультеты</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="section news" id="news">
+            <div class="container">
+                <h2 class="section-title" data-i18n="news_title">Хабарҳо ва рӯйдодҳо</h2>
+
+                <div class="swiper news-slider">
+                    <div class="swiper-wrapper">
+                        <!-- News Slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="news-card">
+                                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80')"></div>
+                                <div class="news-content">
+                                    <span class="news-date">15.02.2026</span>
+                                    <h3 class="news-title">Конференсияи илмӣ-назариявӣ</h3>
+                                    <p class="news-excerpt">Дар донишгоҳ конференсияи ҷумҳуриявӣ баргузор гардид...</p>
+                                    <a href="#" class="btn-text">Читать полностью</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- News Slide 2 -->
+                        <div class="swiper-slide">
+                            <div class="news-card">
+                                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1200&q=80')"></div>
+                                <div class="news-content">
+                                    <span class="news-date">10.02.2026</span>
+                                    <h3 class="news-title">Вохӯрӣ бо хатмкунандагон</h3>
+                                    <p class="news-excerpt">Ректори донишгоҳ бо хатмкунандагони соли ҷорӣ вохӯрӣ анҷом
+                                        дод...</p>
+                                    <a href="#" class="btn-text">Читать полностью</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- News Slide 3 -->
+                        <div class="swiper-slide">
+                            <div class="news-card">
+                                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80')"></div>
+                                <div class="news-content">
+                                    <span class="news-date">05.02.2026</span>
+                                    <h3 class="news-title">Ҷашни Сада</h3>
+                                    <p class="news-excerpt">Дар саҳни донишгоҳ ҷашни ниёгон бо шукӯҳу шаҳомат қайд карда
+                                        шуд...</p>
+                                    <a href="#" class="btn-text">Читать полностью</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+
+                <div class="center-btn">
+                    <a href="#" class="btn btn-primary" data-i18n="btn_all_news">Все новости</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Useful Links for Students -->
+        <section class="section student-resources" id="students">
+            <div class="container">
+                <h2 class="section-title" data-i18n="resources_title">Ба донишҷӯён кӯмак кунед</h2>
+                <div class="resources-grid">
+                    <a href="#" class="resource-card">
+                        <i data-lucide="calendar-days"></i>
+                        <span data-i18n="res_calendar">Календарь</span>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i data-lucide="book-open"></i>
+                        <span data-i18n="res_library">Библиотека</span>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i data-lucide="graduation-cap"></i>
+                        <span data-i18n="res_scholarship">Стипендии</span>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i data-lucide="clock"></i>
+                        <span data-i18n="res_schedule">Расписание</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section gallery" id="gallery">
+            <div class="container">
+                <h2 class="section-title" data-i18n="gallery_title">Аксҳо ва лаҳзаҳо</h2>
+                <div class="swiper gallery-slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=80" alt="Gallery 1">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1567168544646-208fa5d408fb?auto=format&fit=crop&w=1400&q=80" alt="Gallery 2">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80" alt="Gallery 3">
+                        </div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gov Links -->
+        <section class="section gov-links">
+            <div class="container">
+                <h2 class="section-title" data-i18n="links_title">Сомонаҳои муфид</h2>
+                <div class="gov-grid">
+                    <a href="#" class="gov-link">Вазорати маориф ва илм</a>
+                    <a href="#" class="gov-link">Президенти ҶТ</a>
+                    <a href="#" class="gov-link">Мақомоти иҷроияи ВМКБ</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applicants Section -->
+        <section class="section applicants" id="applicants">
+            <div class="container">
+                <h2 class="section-title" data-i18n="applicants_title">Довталабон</h2>
+                <p class="section-subtitle" data-i18n="applicants_desc">Қадамҳо барои дохилшавӣ ба Донишгоҳи давлатии
+                    Хоруғ</p>
+                <div class="applicants-grid">
+                    <div class="applicant-step">
+                        <div class="step-icon"><i data-lucide="file-text"></i></div>
+                        <div class="step-number">1</div>
+                        <h3 data-i18n="app_step1_title">Ариза</h3>
+                        <p data-i18n="app_step1_desc">Аризаи худро ба бахши қабул супоред</p>
+                    </div>
+                    <div class="applicant-step">
+                        <div class="step-icon"><i data-lucide="clipboard-list"></i></div>
+                        <div class="step-number">2</div>
+                        <h3 data-i18n="app_step2_title">Ҳуҷҷатҳо</h3>
+                        <p data-i18n="app_step2_desc">Ҳуҷҷатҳои заруриро пешниҳод кунед</p>
+                    </div>
+                    <div class="applicant-step">
+                        <div class="step-icon"><i data-lucide="pen-tool"></i></div>
+                        <div class="step-number">3</div>
+                        <h3 data-i18n="app_step3_title">Имтиҳон</h3>
+                        <p data-i18n="app_step3_desc">Дар имтиҳони дохилӣ иштирок намоед</p>
+                    </div>
+                    <div class="applicant-step">
+                        <div class="step-icon"><i data-lucide="check-circle"></i></div>
+                        <div class="step-number">4</div>
+                        <h3 data-i18n="app_step4_title">Қабул</h3>
+                        <p data-i18n="app_step4_desc">Натиҷаҳо эълон мешаванд</p>
+                    </div>
+                </div>
+                <div class="center-btn" style="margin-top: 40px;">
+                    <a href="#contacts" class="btn btn-primary" data-i18n="btn_apply">Мехоҳам дохил шавам</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section class="section contacts" id="contacts">
+            <div class="container">
+                <h2 class="section-title" data-i18n="contacts_title">Тамос</h2>
+                <div class="contacts-grid">
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <i data-lucide="map-pin"></i>
+                            <div>
+                                <h4 data-i18n="contact_address_label">Суроға</h4>
+                                <p data-i18n="contact_address">ш. Хоруғ, кӯч. Ленин 12, ВМКБ, Тоҷикистон</p>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <i data-lucide="phone"></i>
+                            <div>
+                                <h4 data-i18n="contact_phone_label">Телефон</h4>
+                                <p>+992 3522 2-22-22</p>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <i data-lucide="mail"></i>
+                            <div>
+                                <h4 data-i18n="contact_email_label">Почтаи электронӣ</h4>
+                                <p>info@khogu.tj</p>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <i data-lucide="clock"></i>
+                            <div>
+                                <h4 data-i18n="contact_hours_label">Соатҳои корӣ</h4>
+                                <p data-i18n="contact_hours">Душанбе — Ҷумъа: 08:00 — 17:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3130.8!2d71.512!3d37.536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDMyJzEwLjAiTiA3McKwMzAnNDMuMiJF!5e0!3m2!1sen!2s!4v1234567890"
+                            width="100%" height="400" style="border:0; border-radius: 12px;" allowfullscreen=""
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <img src="images/cropped-cropped-KSU-logo-final.svg" alt="Logo" class="footer-logo">
+                <p data-i18n="footer_desc">Донишгоҳи давлатии Хоруғ ба номи М. Назаршоев - маркази илм ва маърифат.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_links">Робитаҳои муфид</h4>
+                <ul>
+                    <li><a href="#" data-i18n="nav_about">Дар бораи мо</a></li>
+                    <li><a href="#" data-i18n="nav_faculties">Факултетҳо</a></li>
+                    <li><a href="#" data-i18n="nav_contacts">Тамос</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_contact">Тамос</h4>
+                <p><i data-lucide="map-pin"></i> г. Хорог, ул. Ленина 12</p>
+                <p><i data-lucide="phone"></i> +992 3522 2-22-22</p>
+                <p><i data-lucide="mail"></i> info@khogu.tj</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1992-2026 Донишгоҳи давлатии Хоруғ. Ҳамаи ҳуқуқ маҳфуз аст.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/currency.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
